@@ -3,63 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Attendance App</title>
+  <title>DS Science Institute - Attendance App</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#1d4ed8" />
 </head>
 <body>
-  <div class="container">
-    <h1>Attendance App</h1>
-
-    <div class="card" id="authCard">
-      <button id="googleLoginBtn">Sign in with Google</button>
-      <button id="logoutBtn" style="display:none;">Sign Out</button>
-      <div id="userInfo"></div>
-    </div>
-
-    <div id="appContent" style="display:none;">
-      <div class="card">
-        <label for="attendanceDate">Attendance Date</label>
-        <input type="date" id="attendanceDate" />
-        <button id="showBatchesBtn">Show Batches</button>
-      </div>
-
-      <div class="card">
-        <label for="batchSelect">Select Batch</label>
-        <select id="batchSelect">
-          <option value="">-- Select Batch --</option>
-        </select>
-
-        <div class="button-group">
-          <button id="showStudentsBtn">Show Students</button>
-          <button id="loadExistingBtn">Load Existing Attendance</button>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-logo">DS</div>
+        <div class="brand-text">
+          <h1>DS Science Institute</h1>
+          <p>Teacher Attendance Management Portal</p>
         </div>
       </div>
 
-      <div class="card">
-        <div class="students-topbar">
-          <h2>Students</h2>
-          <div class="legend">
-            <span>Unchecked = Absent</span>
-            <span>Checked = Present</span>
+      <div class="topbar-actions">
+        <div id="userInfo" class="user-info"></div>
+        <button id="logoutBtn" class="secondary-btn" style="display:none;">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="card auth-card" id="authCard">
+        <div class="section-header">
+          <h2>Login</h2>
+          <p>Sign in with your authorized Google account</p>
+        </div>
+
+        <button id="googleLoginBtn" class="primary-btn full-btn">Sign in with Google</button>
+      </section>
+
+      <div id="appContent" style="display:none;">
+        <section class="card control-card">
+          <div class="section-header">
+            <h2>Attendance Controls</h2>
+            <p>Select date and batch to manage attendance</p>
           </div>
-        </div>
 
-        <div id="studentsContainer">
-          <p>No students shown yet.</p>
-        </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="attendanceDate">Attendance Date</label>
+              <input type="date" id="attendanceDate" />
+            </div>
+
+            <div class="field-group action-field">
+              <label>&nbsp;</label>
+              <button id="showBatchesBtn" class="primary-btn">Show Batches</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card control-card">
+          <div class="section-header">
+            <h2>Batch Selection</h2>
+            <p>Choose a batch and load student list or existing attendance</p>
+          </div>
+
+          <div class="field-group">
+            <label for="batchSelect">Select Batch</label>
+            <select id="batchSelect">
+              <option value="">-- Select Batch --</option>
+            </select>
+          </div>
+
+          <div class="button-group">
+            <button id="showStudentsBtn" class="primary-btn">Show Students</button>
+            <button id="loadExistingBtn" class="secondary-btn">Load Existing Attendance</button>
+          </div>
+        </section>
+
+        <section class="card students-card">
+          <div class="students-topbar">
+            <div class="section-header no-margin">
+              <h2>Student Attendance</h2>
+              <p>Checked = Present, Unchecked = Absent</p>
+            </div>
+
+            <div class="legend-badges">
+              <span class="badge present-badge">Present</span>
+              <span class="badge absent-badge">Absent</span>
+            </div>
+          </div>
+
+          <div id="studentsContainer" class="students-container">
+            <p class="empty-state">No students shown yet.</p>
+          </div>
+        </section>
+
+        <section class="card action-card">
+          <div class="section-header">
+            <h2>Save Changes</h2>
+            <p>Save new attendance or update existing attendance</p>
+          </div>
+
+          <div class="button-group">
+            <button id="saveAttendanceBtn" class="primary-btn">Save Attendance</button>
+            <button id="updateAttendanceBtn" class="secondary-btn">Update Attendance</button>
+          </div>
+        </section>
       </div>
 
-      <div class="card">
-        <div class="button-group">
-          <button id="saveAttendanceBtn">Save Attendance</button>
-          <button id="updateAttendanceBtn">Update Attendance</button>
-        </div>
-      </div>
-    </div>
+      <div id="messageBox"></div>
+    </main>
 
-    <div id="messageBox"></div>
+    <footer class="footer-bar">
+      <p>© 2026 DS Science Institute • Attendance Portal</p>
+    </footer>
   </div>
 
   <script type="module" src="script.js"></script>

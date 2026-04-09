@@ -66,6 +66,7 @@ function clearMessage() {
 
 function setSavingState(saving, buttonType = "save") {
   isSaving = saving;
+
   if (buttonType === "save") {
     saveAttendanceBtn.disabled = saving;
     saveAttendanceBtn.textContent = saving ? "Saving..." : "Save Attendance";
@@ -107,12 +108,12 @@ onAuthStateChanged(auth, (user) => {
     currentUserName = user.displayName || "";
 
     userInfo.innerHTML = `
-      <p><strong>Name:</strong> ${currentUserName}</p>
-      <p><strong>Email:</strong> ${currentUserEmail}</p>
+      <p><strong>${currentUserName}</strong></p>
+      <p>${currentUserEmail}</p>
     `;
 
     googleLoginBtn.style.display = "none";
-    logoutBtn.style.display = "block";
+    logoutBtn.style.display = "inline-block";
     appContent.style.display = "block";
   } else {
     currentUserEmail = "";
@@ -122,7 +123,7 @@ onAuthStateChanged(auth, (user) => {
     logoutBtn.style.display = "none";
     appContent.style.display = "none";
     batchSelect.innerHTML = `<option value="">-- Select Batch --</option>`;
-    studentsContainer.innerHTML = `<p>No students shown yet.</p>`;
+    studentsContainer.innerHTML = `<p class="empty-state">No students shown yet.</p>`;
   }
 });
 
@@ -161,7 +162,7 @@ showBatchesBtn.addEventListener("click", async () => {
       batchSelect.appendChild(option);
     });
 
-    showMessage("Batches shown successfully");
+    showMessage("Batches loaded successfully");
   } catch (error) {
     console.error(error);
     showMessage("Error showing batches", "error");
@@ -190,7 +191,7 @@ showStudentsBtn.addEventListener("click", async () => {
 
     currentStudents = data.students || [];
     renderStudents(currentStudents, false);
-    showMessage("Students shown successfully");
+    showMessage("Students loaded successfully");
   } catch (error) {
     console.error(error);
     showMessage("Error showing students", "error");
@@ -239,33 +240,36 @@ loadExistingBtn.addEventListener("click", async () => {
 
 function renderStudents(students, withExistingStatus = false) {
   if (!students || students.length === 0) {
-    studentsContainer.innerHTML = `<p>No students found for this batch.</p>`;
+    studentsContainer.innerHTML = `<p class="empty-state">No students found for this batch.</p>`;
     return;
   }
 
   let html = `
-    <div class="student-row student-header">
-      <div>ID</div>
-      <div>Name</div>
-      <div>Parent Mobile</div>
-      <div class="checkbox-center">Present</div>
-    </div>
+    <div class="student-table">
+      <div class="student-row student-header">
+        <div class="student-cell">ID</div>
+        <div class="student-cell">Name</div>
+        <div class="student-cell">Parent Mobile</div>
+        <div class="student-cell checkbox-center">Present</div>
+      </div>
   `;
 
   students.forEach((student, index) => {
     const checked = withExistingStatus && student.status === "Present" ? "checked" : "";
+
     html += `
       <div class="student-row">
-        <div>${student.studentId}</div>
-        <div>${student.studentName}</div>
-        <div>${student.parentMobile}</div>
-        <div class="checkbox-center">
+        <div class="student-cell" data-label="ID">${student.studentId}</div>
+        <div class="student-cell" data-label="Student Name">${student.studentName}</div>
+        <div class="student-cell" data-label="Parent Mobile">${student.parentMobile}</div>
+        <div class="student-cell checkbox-center" data-label="Present">
           <input type="checkbox" class="presentCheckbox" data-index="${index}" ${checked}>
         </div>
       </div>
     `;
   });
 
+  html += `</div>`;
   studentsContainer.innerHTML = html;
 }
 
@@ -290,7 +294,7 @@ saveAttendanceBtn.addEventListener("click", async () => {
   const { teacherEmail, batchName, attendanceDate } = getFormValues();
 
   if (!teacherEmail || !batchName || !attendanceDate || currentStudents.length === 0) {
-    showMessage("Please sign in, select date/batch, and show students", "error");
+    showMessage("Please sign in, select date and batch, then show students", "error");
     return;
   }
 
@@ -314,7 +318,7 @@ saveAttendanceBtn.addEventListener("click", async () => {
       return;
     }
 
-    showMessage("Attendance saved successfully");
+    showMessage("Attendance saved successfully", "success");
   } catch (error) {
     console.error(error);
     showMessage("Error saving attendance", "error");
@@ -330,7 +334,7 @@ updateAttendanceBtn.addEventListener("click", async () => {
   const { teacherEmail, batchName, attendanceDate } = getFormValues();
 
   if (!teacherEmail || !batchName || !attendanceDate || currentStudents.length === 0) {
-    showMessage("Please sign in, select date/batch, and show students", "error");
+    showMessage("Please sign in, select date and batch, then show students", "error");
     return;
   }
 
@@ -354,7 +358,7 @@ updateAttendanceBtn.addEventListener("click", async () => {
       return;
     }
 
-    showMessage("Attendance updated successfully");
+    showMessage("Attendance updated successfully", "success");
   } catch (error) {
     console.error(error);
     showMessage("Error updating attendance", "error");
