@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+</head>
+<body>
+  <div class="container">
+    <h1>Attendance App</h1>
+
+    <div class="card" id="authCard">
+      <button id="googleLoginBtn">Sign in with Google</button>
+      <button id="logoutBtn" style="display:none;">Sign Out</button>
+      <div id="userInfo"></div>
+    </div>
+
+    <div id="appContent" style="display:none;">
+      <div class="card">
+        <label for="attendanceDate">Attendance Date</label>
+        <input type="date" id="attendanceDate" />
+        <button id="showBatchesBtn">Show Batches</button>
+      </div>
+
+      <div class="card">
+        <label for="batchSelect">Select Batch</label>
+        <select id="batchSelect">
+          <option value="">-- Select Batch --</option>
+        </select>
+
+        <div class="button-group">
+          <button id="showStudentsBtn">Show Students</button>
+          <button id="loadExistingBtn">Load Existing Attendance</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="students-topbar">
+          <h2>Students</h2>
+          <div class="legend">
+            <span>Unchecked = Absent</span>
+            <span>Checked = Present</span>
+          </div>
+        </div>
+
+        <div id="studentsContainer">
+          <p>No students shown yet.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="button-group">
+          <button id="saveAttendanceBtn">Save Attendance</button>
+          <button id="updateAttendanceBtn">Update Attendance</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="messageBox"></div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
